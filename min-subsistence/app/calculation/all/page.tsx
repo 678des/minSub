@@ -6,21 +6,19 @@ import { ingredients } from "@/data/ingredients";
 //2:入力から受けとって、usestateで保存
 //3:そのusestateの中身をすべて計算した結果を、さらに表示する
 import { useEffect, useState } from "react";
-import Calculation from "../page";
 
 //TODO 食材のIDと一か月に食べる量をinputで受け取り、tsで計算する
 interface Nutrition {
-  id: number;
   //34種類
-  energy: number;
+  energy?: number;
   //タンパク質
-  protein: number;
+  protein?: number;
   //脂質
-  lipid: number;
+  lipid?: number;
   fattyAcids?: number;
   cholesterol?: number;
   //炭水化物
-  carbohydrates: number;
+  carbohydrates?: number;
   dietaryFiber?: number;
 
   energyBalance?: number;
@@ -59,42 +57,117 @@ interface Nutrition {
   Mo?: number;
 
   //その他
-  saltEquivalent: number;
+  saltEquivalent?: number;
 }
 interface Intake {
   id: number;
   gram: number;
 }
 
+const NUTRIENT_KEYS = [
+  "energy",
+  "protein",
+  "lipid",
+  "fattyAcids",
+  "cholesterol",
+  "carbohydrates",
+  "dietaryFiber",
+  "energyBalance",
+  "vitaminA",
+  "vitaminD",
+  "vitaminE",
+  "vitaminK",
+  "vitaminB1",
+  "vitaminB2",
+  "niacin",
+  "vitaminB6",
+  "vitaminB12",
+  "folicAcid",
+  "pantothenicAcid",
+  "biotin",
+  "vitaminC",
+  "Na",
+  "K",
+  "Ca",
+  "Mg",
+  "P",
+  "Fe",
+  "Zn",
+  "Cu",
+  "Mn",
+  "I",
+  "Se",
+  "Cr",
+  "Mo",
+  "saltEquivalent",
+];
+
 export default function Overall() {
   const [sumPrice, setSumPrice] = useState<number>(0);
-  const [sumNut, setSumNut] = useState<Nutrition[]>();
+  const [sumNut, setSumNut] = useState<Nutrition>({});
   const [intake, setIntake] = useState<{ [id: number]: Intake }>([]);
   //ここはcalculate.tsで計算するが一時的にここに
+
+  useEffect(() => {
+    caluclate();
+  }, [intake]);
+
   function caluclate() {
     let tempPrice = 0;
-    Object.values(intake).map(({ id, gram }) => {
-      //ここでIdを参照してgram計算
-      const ingr = ingredients.find((t) => t.id == id);
-      tempPrice += (ingr?.price || 10 * 18) * (gram / 100);
+
+    let nut: Nutrition = {} as Nutrition;
+    NUTRIENT_KEYS.forEach((k) => {
+      nut[k as keyof Nutrition] = 0;
     });
+
+    Object.values(intake).map(({ id, gram }) => {
+      //値段計算
+      gram = gram > 0.11 ? gram : 0;
+      const ingr = ingredients.find((t) => t.id == id);
+      const rate = gram / (ingr?.volume || 1);
+      tempPrice += (ingr?.price || 0) * rate;
+
+      //栄養素の計算
+      NUTRIENT_KEYS.forEach((k) => {
+        const nutrientKey = k as keyof Nutrition;
+        const current = nut[nutrientKey] ?? 0;
+        nut[nutrientKey] = current + (ingr?.[nutrientKey] ?? 0) * rate;
+      });
+    });
+
     setSumPrice(tempPrice);
+    setSumNut(nut);
   }
-  console.log(intake);
+
+  const ingrSpaceStyle =
+    "flex flex-col gap-2 background-gray-500 p-4 rounded-lg";
+  const selectIngrNameStyle = "font-bold text-black-600";
+  const initIngrNameStyle = "font-bold text-gray-300";
+
+  const priceSpaceStyle = "flex flex-col background-gray-700 m-4";
+  const priceStyle = "text-2xl text-red-500";
   return (
     <div>
-      <div>
+      <div className={ingrSpaceStyle}>
         {ingredients.map((element, index) => (
           <div key={index}>
-            <input type="checkbox" />
-            <label>{element.name}</label>
+            {/*TODO　もしgramが入力されてなかったら、透明にするように*/}
+            <label
+              className={
+                element.isSelected ? selectIngrNameStyle : initIngrNameStyle
+              }
+            >
+              {element.name}
+            </label>
             <input
               type="number"
               placeholder="g"
               onChange={(e) => {
-                const gram = parseFloat(e.target.value) || 0;
+                let gram = parseFloat(e.target.value) || 0;
+                gram = gram > 0 ? gram : 0;
+                element.isSelected = gram > 0;
+
                 const id = element.id;
-                const price = element.price;
                 const setData = {
                   id: id,
                   gram: gram,
@@ -105,16 +178,17 @@ export default function Overall() {
           </div>
         ))}
       </div>
-      <button
-        onClick={() => {
-          caluclate();
-        }}
-      >
-        けいさん
-      </button>
+      <div className={priceSpaceStyle}>
+        <h1>一か月の合計金額</h1>
+        <p className={priceStyle}>{sumPrice}</p>
+      </div>
 
-      <h1>一か月の合計金額</h1>
-      <p>{sumPrice}</p>
+      <h2>一か月の合計栄養素</h2>
+      {Object.values(sumNut).map((item, index) => (
+        <h1 key={index}>
+          {NUTRIENT_KEYS[index]}:{item}
+        </h1>
+      ))}
     </div>
   );
 }
