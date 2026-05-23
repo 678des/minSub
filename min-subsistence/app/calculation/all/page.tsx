@@ -139,56 +139,93 @@ export default function Overall() {
     setSumNut(nut);
   }
 
-  const ingrSpaceStyle =
-    "flex flex-col gap-2 background-gray-500 p-4 rounded-lg";
+  const ingrSpaceStyle = "flex gap-50 background-gray-500 p-4  m-4";
   const selectIngrNameStyle = "font-bold text-black-600";
   const initIngrNameStyle = "font-bold text-gray-300";
 
-  const priceSpaceStyle = "flex flex-col background-gray-700 m-4";
+  const priceSpaceStyle = "flex m-4 p-4 gap-30";
   const priceStyle = "text-2xl text-red-500";
-  return (
-    <div>
-      <div className={ingrSpaceStyle}>
-        {ingredients.map((element, index) => (
-          <div key={index}>
-            {/*TODO　もしgramが入力されてなかったら、透明にするように*/}
-            <label
-              className={
-                element.isSelected ? selectIngrNameStyle : initIngrNameStyle
-              }
-            >
-              {element.name}
-            </label>
-            <input
-              type="number"
-              placeholder="g"
-              onChange={(e) => {
-                let gram = parseFloat(e.target.value) || 0;
-                gram = gram > 0 ? gram : 0;
-                element.isSelected = gram > 0;
 
-                const id = element.id;
-                const setData = {
-                  id: id,
-                  gram: gram,
-                };
-                setIntake((prev) => ({ ...prev, [id]: setData }));
-              }}
-            />
-          </div>
-        ))}
+  const tableBoderStyle = "border border-gray-300";
+  return (
+    <div className="flex flex-col flex-wrap">
+      <div className={ingrSpaceStyle}>
+        <h2>使う食材</h2>
+        <div className="flex flex-col gap-2">
+          {ingredients.map((element, index) => (
+            <div
+              key={index}
+              className="flex justify-between max-w-md  py-2 border-b border-gray-200"
+            >
+              {/*TODO　もしgramが入力されてなかったら、透明にするように*/}
+              <div>
+                <label
+                  className={
+                    element.isSelected ? selectIngrNameStyle : initIngrNameStyle
+                  }
+                >
+                  {element.name}
+                </label>
+              </div>
+              <div className="flex gap-2">
+                <input
+                  className="text-right"
+                  type="number"
+                  onChange={(e) => {
+                    let gram = parseFloat(e.target.value) || 0;
+                    gram = gram > 0 ? gram : 0;
+                    element.isSelected = gram > 0;
+
+                    const id = element.id;
+                    const setData = {
+                      id: id,
+                      gram: gram,
+                    };
+                    setIntake((prev) => ({ ...prev, [id]: setData }));
+                  }}
+                />
+                <p>g</p>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
+      <div className="border-b-1 border-gray-300" />
       <div className={priceSpaceStyle}>
-        <h1>一か月の合計金額</h1>
+        <h2>一か月の合計金額</h2>
         <p className={priceStyle}>{sumPrice}</p>
       </div>
 
-      <h2>一か月の合計栄養素</h2>
-      {Object.values(sumNut).map((item, index) => (
-        <h1 key={index}>
-          {NUTRIENT_KEYS[index]}:{item}
-        </h1>
-      ))}
+      <div className="border-b-1 border-gray-300" />
+
+      <div className="flex  m-4 shadow-md p-4 gap-30">
+        <h2>摂取する栄養素</h2>
+
+        <table className={`table-auto md:table-fixed border-separate`}>
+          <thead>
+            <tr>
+              <th className={tableBoderStyle}>栄養素</th>
+              <th className={tableBoderStyle}>量</th>
+            </tr>
+          </thead>
+          <tbody className="">
+            {Object.values(sumNut).map((item, index) => (
+              <tr key={index}>
+                <td className={tableBoderStyle}>{NUTRIENT_KEYS[index]}</td>
+                <td
+                  className={
+                    item == 0
+                      ? tableBoderStyle + " bg-red-200"
+                      : tableBoderStyle + " bg-green-100"
+                  }
+                >
+                  {item}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
