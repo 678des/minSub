@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MinSubsistence
 
-## Getting Started
+食費と栄養素の過不足を計算できるアプリ
 
-First, run the development server:
+## 使用技術
+
+<img src="https://qiita-user-contents.imgix.net/https%3A%2F%2Fimg.shields.io%2Fbadge%2F-Next.js-000000.svg%3Flogo%3Dnext.js%26style%3Dfor-the-badge?ixlib=rb-4.0.0&auto=format&gif-q=60&q=75&s=35cd13428275432d41a74d49b1f3af9d">
+<img src="https://qiita-user-contents.imgix.net/https%3A%2F%2Fimg.shields.io%2Fbadge%2F-TypeScript-000000.svg%3Fstyle%3Dfor-the-badge%26logo%3Dtypescript%26logoColor%3D61DAFB?ixlib=rb-4.0.0&auto=format&gif-q=60&q=75&s=3d6b6ebf764fd6121cd442338fb6a4ec">
+
+## インストールから起動まで
+
+1. リポジトリをクローン
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/678des/min-subsistence.git
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. ディレクトリに移動
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cd ./min-subsistence/
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. 必要なパッケージをインストール
 
-## Learn More
+```bash
+npm install
+```
 
-To learn more about Next.js, take a look at the following resources:
+4. アプリを実行
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+ローカルホスト3000番でブラウザ表示
+http://localhost:3000
