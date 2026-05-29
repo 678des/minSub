@@ -1,30 +1,37 @@
-# min-subsistence
+# MinSubsistence
 
-最低限の生活を送るための栄養素計算アプリ
+食費と栄養素の過不足を計算できるアプリ
 
-## メイン機能
+## 使用技術
 
-- 一か月（31日）のうちにどれだけ食べるかをチェックリストとg数で設定(選択しないときは薄い文字で)し、決定を押すと値段や不足栄養素を表示してくれる。
-  イメージ
+<img src="https://qiita-user-contents.imgix.net/https%3A%2F%2Fimg.shields.io%2Fbadge%2F-Next.js-000000.svg%3Flogo%3Dnext.js%26style%3Dfor-the-badge?ixlib=rb-4.0.0&auto=format&gif-q=60&q=75&s=35cd13428275432d41a74d49b1f3af9d">
+<img src="https://qiita-user-contents.imgix.net/https%3A%2F%2Fimg.shields.io%2Fbadge%2F-TypeScript-000000.svg%3Fstyle%3Dfor-the-badge%26logo%3Dtypescript%26logoColor%3D61DAFB?ixlib=rb-4.0.0&auto=format&gif-q=60&q=75&s=3d6b6ebf764fd6121cd442338fb6a4ec">
 
-  パスタ☑　　：10000g
-  人参□
-  乾燥わかめ☑：50g
-  もやし☑　　：6100g
+## インストールから起動まで
 
-  【計算する】
+1. リポジトリをクローン
 
-## 細かい機能
+```bash
+git clone https://github.com/678des/min-subsistence.git
+```
 
-- 食材の登録(何個でも)
-- 後から具体的な栄養素が判明することがあるので、編集機能も付ける
-- 1年間の栄養収支シミュレーション
-- 不足栄養素の警告表示（アラート）
-- その栄養素が不足することによって体がどう変化するか、リスクを説明する
-- 食材ごとに値段も決める。地域によって変わるため、自分で設定する必要がある。
+2. ディレクトリに移動
 
-##メモ
-平均的な値段を初期値に入れておく。
+```bash
+cd ./min-subsistence/
+```
 
-パスタ500g：200円
-小松菜1本:50円など
+3. 必要なパッケージをインストール
+
+```bash
+npm install
+```
+
+4. アプリを実行
+
+```
+npm run dev
+```
+
+ローカルホスト3000番でブラウザ表示
+http://localhost:3000
