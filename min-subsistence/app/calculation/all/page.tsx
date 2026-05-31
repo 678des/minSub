@@ -115,20 +115,23 @@ export default function Overall() {
     let tempPrice = 0;
 
     let nut: Nutrition = {} as Nutrition;
-    NUTRIENT_KEYS.forEach((k) => {
-      nut[k.id as keyof Nutrition] = 0;
-    });
+    // NUTRIENT_KEYS.forEach((k) => {
+    //   nut[k.id as keyof Nutrition] = 0;
+    // });
 
     Object.values(intake).map(({ id, gram }) => {
       //値段計算
       gram = gram > 0.11 ? gram : 0;
       const ingr = ingredients.find((t) => t.id == id);
-      tempPrice += (ingr?.price || 0) * (gram / (ingr?.volume || Infinity));
+      //値段 = その商品の100gあたりの値段 * (1gあたり)
+      tempPrice += (ingr?.price || 0) * (gram / 100);
 
       //栄養素の計算
+      //console.log("食材は", ingr);
       NUTRIENT_KEYS.forEach((k) => {
         const nutrientKey = k.id as keyof Nutrition;
         //以前の合計(ない場合は0) + 摂取量 * 1gあたりに含まれる量
+        //console.log(nutrientKey, " = ", ingr?.[nutrientKey] ?? 0);
         nut[nutrientKey] =
           (nut[nutrientKey] ?? 0) + gram * ((ingr?.[nutrientKey] ?? 0) / 100);
       });
@@ -216,9 +219,16 @@ export default function Overall() {
                     tableBoderStyle +
                     " " +
                     (() => {
-                      const val = Number(item) || 0;
                       const min = NUTRIENT_KEYS[index].min || 0;
                       const max = NUTRIENT_KEYS[index].max;
+                      const unit = NUTRIENT_KEYS[index].unit;
+                      let rate = unit == "mg" ? 10 ** 3 : 1;
+                      rate = unit == "μg" ? 10 ** 6 : rate;
+                      const val = Number(item) * rate || 0;
+                      console.log(
+                        NUTRIENT_KEYS[index].name,
+                        NUTRIENT_KEYS[index].min,
+                      );
                       if (val < min) {
                         return "bg-blue-200";
                       } else if (val > max) {
