@@ -89,21 +89,19 @@ export default function Overall() {
             className="flex justify-between border-b border-gray-100 pb-1"
           >
             <p className="text-gray-600 text-sm">{item.name}</p>
+
             <p
               className={
                 "" +
                 (() => {
                   const unit = item.unit;
-                  let rate = unit == "mg" ? 10 ** 3 : 1;
-                  rate = unit == "μg" ? 10 ** 6 : rate;
                   const max = item.max;
                   const min = item.min;
                   const intake = item.intake;
-                  const val = intake * rate || 0;
 
-                  if (val < min) {
+                  if (intake < min) {
                     return "bg-blue-200";
-                  } else if (val > max) {
+                  } else if (intake > max) {
                     return "bg-red-200";
                   } else {
                     return "";
@@ -112,6 +110,10 @@ export default function Overall() {
               }
             >
               {item.intake}
+            </p>
+            <p>
+              {item.min} ~ {item.max}
+              {item.unit}
             </p>
           </div>
         ))}
