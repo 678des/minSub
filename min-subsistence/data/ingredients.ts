@@ -58,29 +58,23 @@ export const ingredients: Ingredient[] = [
   {
     id: 1,
     name: "乾燥パスタ",
-    price: 120 / 5, // 100gあたりの値段
-    energy: 346, // 元の値を維持
-    protein: 12.0, // 元の値を維持
-    lipid: 1.8, // 元の値を維持
-    carbohydrates: 72.0, // 元の値を維持
-
-    // 基本成分の補完（パスタは飽和脂肪酸や食物繊維が豊富です）
+    price: 120 / 5,
+    energy: 346,
+    protein: 12.0,
+    lipid: 1.8,
+    carbohydrates: 72.0,
     fattyAcids: 0.39,
     dietaryFiber: 5.4,
-
-    // ビタミン類
     vitaminA: 1,
     vitaminE: 0.3,
     vitaminB1: 0.19,
     vitaminB2: 0.06,
-    niacin: 4.9, // NE（ナイアシン当量）
+    niacin: 4.9,
     vitaminB6: 0.11,
     folicAcid: 13,
     pantothenicAcid: 0.65,
     biotin: 4.0,
-
-    // ミネラル類
-    Na: 0.001, // 1mgをグラム（g）換算
+    Na: 1,
     K: 200,
     Ca: 18,
     Mg: 55,
@@ -92,9 +86,7 @@ export const ingredients: Ingredient[] = [
     Se: 63,
     Cr: 1,
     Mo: 53,
-
-    // その他
-    saltEquivalent: 0.0, // 元の値を維持（真水で茹でるため0）
+    saltEquivalent: 0.0,
   },
   {
     id: 2,
@@ -109,31 +101,25 @@ export const ingredients: Ingredient[] = [
   {
     id: 3,
     name: "乾燥わかめ",
-    price: 200 * 2, // 100gあたりの値段
-    energy: 69 * 2, // 元の値を維持 (138 kcal)
-    protein: 9 * 2, // 元の値を維持 (18.0 g)
-    lipid: 2 * 2, // 元の値を維持 (4.0 g)
-    carbohydrates: 20.9 * 2, // 元の値を維持 (41.8 g)
-
-    // 基本成分の補完（わかめは食物繊維の塊です）
+    price: 200 * 2,
+    energy: 69 * 2,
+    protein: 9 * 2,
+    lipid: 2 * 2,
+    carbohydrates: 20.9 * 2,
     fattyAcids: 0.58,
     dietaryFiber: 35.6,
-
-    // ビタミン類
-    vitaminA: 340, // RAE換算
+    vitaminA: 340,
     vitaminE: 1.0,
-    vitaminK: 1200, // 藻類の中でもトップクラスに豊富
+    vitaminK: 1200,
     vitaminB1: 0.3,
     vitaminB2: 0.84,
-    niacin: 8.0, // NE換算
+    niacin: 8.0,
     vitaminB6: 0.17,
     folicAcid: 440,
     pantothenicAcid: 1.14,
     biotin: 11.2,
     vitaminC: 15,
-
-    // ミネラル類（元のsaltEquivalentのバランスに合わせてNaを算出）
-    Na: 9.68, // saltEquivalent(24.2g) から逆算した正確なNa量(g)
+    Na: 9680,
     K: 5200,
     Ca: 780,
     Mg: 410,
@@ -142,39 +128,31 @@ export const ingredients: Ingredient[] = [
     Zn: 3.1,
     Cu: 0.17,
     Mn: 0.55,
-    I: 110000, // 以前話題に出たヨウ素（μg）
+    I: 110000,
     Se: 4,
     Cr: 12,
     Mo: 14,
-
-    // その他
-    saltEquivalent: 12.1 * 2, // 元の値を維持 (24.2 g)
+    saltEquivalent: 12.1 * 2,
   },
   {
     id: 4,
     name: "緑豆もやし(1袋200g)",
-    price: 30 / 2, // 100gあたりの値段
-    energy: 14, // 元の値を維持
-    protein: 1.4, // 元の値を維持
-    lipid: 0.1, // 元の値を維持
-    carbohydrates: 2.8, // 元の値を維持
-
-    // 不足していた基本成分
+    price: 30 / 2,
+    energy: 14,
+    protein: 1.4,
+    lipid: 0.1,
+    carbohydrates: 2.8,
     dietaryFiber: 1.3,
-
-    // ビタミン類
     vitaminE: 0.1,
     vitaminK: 4,
     vitaminB1: 0.04,
     vitaminB2: 0.05,
-    niacin: 0.9, // NE換算値
+    niacin: 0.9,
     vitaminB6: 0.05,
     folicAcid: 41,
     pantothenicAcid: 0.35,
     vitaminC: 10,
-
-    // ミネラル類
-    Na: 0.004, // 元の値を維持（単位: g）
+    Na: 4,
     K: 69,
     Ca: 11,
     Mg: 9,
@@ -185,22 +163,18 @@ export const ingredients: Ingredient[] = [
     Mn: 0.07,
     Se: 1,
     Mo: 10,
-
-    // その他
-    saltEquivalent: 0.01, // 元の値を維持
+    saltEquivalent: 0.01,
   },
   {
-    id: 5, // IDは必要に応じて変更してください
-    name: "卵(1パック10個約500g)",
-    price: 330 / 5, // 100gあたりの値段
+    id: 5,
+    name: "卵(1個50g)",
+    price: 330 / 5,
     energy: 142,
     protein: 12.2,
     lipid: 10.2,
     fattyAcids: 2.94,
     cholesterol: 420,
     carbohydrates: 0.3,
-
-    // ビタミン類
     vitaminA: 210,
     vitaminD: 3.8,
     vitaminE: 1.0,
@@ -213,8 +187,6 @@ export const ingredients: Ingredient[] = [
     folicAcid: 43,
     pantothenicAcid: 1.41,
     biotin: 24.3,
-
-    // ミネラル類
     Na: 140,
     K: 130,
     Ca: 47,
@@ -228,34 +200,28 @@ export const ingredients: Ingredient[] = [
     Se: 24,
     Cr: 1,
     Mo: 4,
-
-    // その他
     saltEquivalent: 0.4,
   },
   {
-    id: 6, // IDは必要に応じて調整してください
-    name: "小粒納豆(3パック約120g)",
-    price: 100 / 1.2, // 100gあたりの値段（3パック100円の場合）
+    id: 6,
+    name: "納豆(1パック40g)",
+    price: 100 / 1.2,
     energy: 190,
     protein: 16.5,
     lipid: 10.0,
     fattyAcids: 1.45,
     carbohydrates: 12.1,
     dietaryFiber: 6.7,
-
-    // ビタミン類
     vitaminE: 0.5,
-    vitaminK: 600, // 納豆独自の非常に高い数値です
+    vitaminK: 600,
     vitaminB1: 0.07,
     vitaminB2: 0.56,
-    niacin: 4.8, // NE換算
+    niacin: 4.8,
     vitaminB6: 0.24,
     folicAcid: 120,
     pantothenicAcid: 3.6,
     biotin: 18.2,
-
-    // ミネラル類
-    Na: 0.002, // 2mgをグラム（g）換算（タレなしの数値）
+    Na: 2,
     K: 660,
     Ca: 90,
     Mg: 100,
@@ -266,14 +232,12 @@ export const ingredients: Ingredient[] = [
     Mn: 2.54,
     Se: 1,
     Mo: 290,
-
-    // その他
-    saltEquivalent: 0.0, // タレをかけない状態ではほぼ0です
+    saltEquivalent: 0.0,
   },
   {
-    id: 7, // IDは適宜調整してください
-    name: "業務用味噌(1kg)",
-    price: 300 / 10, // 100gあたりの値段（1kg300円の場合）
+    id: 7,
+    name: "味噌",
+    price: 400 / 10,
     energy: 181,
     protein: 11.2,
     lipid: 5.5,
@@ -281,20 +245,16 @@ export const ingredients: Ingredient[] = [
     cholesterol: 0,
     carbohydrates: 19.0,
     dietaryFiber: 4.9,
-
-    // ビタミン類
     vitaminE: 0.2,
     vitaminK: 12,
     vitaminB1: 0.05,
     vitaminB2: 0.09,
-    niacin: 2.8, // NE換算
+    niacin: 2.8,
     vitaminB6: 0.15,
     folicAcid: 24,
     pantothenicAcid: 0.38,
     biotin: 4.8,
-
-    // ミネラル類
-    Na: 4.88, // 4880mgをグラム（g）換算
+    Na: 4880,
     K: 410,
     Ca: 70,
     Mg: 61,
@@ -306,8 +266,111 @@ export const ingredients: Ingredient[] = [
     Se: 2,
     Cr: 1,
     Mo: 100,
+    saltEquivalent: 12.4,
+  },
+  {
+    id: 8,
+    name: "大根",
+    price: 299 / 10,
+    energy: 15,
+    protein: 0.4,
+    lipid: 0.1,
+    fattyAcids: 0.01,
+    carbohydrates: 3.8,
+    dietaryFiber: 1.3,
 
-    // その他
-    saltEquivalent: 12.4, // 100gあたり約12.4gの塩分
+    vitaminA: 0,
+    vitaminE: 0,
+    vitaminK: 0,
+    vitaminB1: 0.02,
+    vitaminB2: 0.01,
+    niacin: 0.3,
+    vitaminB6: 0.04,
+    folicAcid: 34,
+    pantothenicAcid: 0.13,
+    vitaminC: 11,
+    Na: 4,
+    K: 230,
+    Ca: 23,
+    Mg: 10,
+    P: 18,
+    Fe: 0.2,
+    Zn: 0.1,
+    Cu: 0.02,
+    Mn: 0.04,
+    Se: 0,
+    Mo: 1,
+    saltEquivalent: 0.01,
+  },
+  {
+    id: 9,
+    name: "長ねぎ",
+    price: 150,
+    energy: 35,
+    protein: 1.4,
+    lipid: 0.1,
+    fattyAcids: 0.02,
+    carbohydrates: 7.8,
+    dietaryFiber: 2.5,
+
+    vitaminA: 7,
+    vitaminE: 0.1,
+    vitaminK: 12,
+    vitaminB1: 0.05,
+    vitaminB2: 0.04,
+    niacin: 0.7,
+    vitaminB6: 0.11,
+    folicAcid: 56,
+    pantothenicAcid: 0.27,
+    biotin: 0.8,
+    vitaminC: 14,
+
+    Na: 2,
+    K: 200,
+    Ca: 36,
+    Mg: 13,
+    P: 32,
+    Fe: 0.3,
+    Zn: 0.3,
+    Cu: 0.04,
+    Mn: 0.08,
+    Se: 0,
+    Mo: 3,
+    saltEquivalent: 0.0,
+  },
+  {
+    id: 10,
+    name: "きな粉",
+    price: 110 / 2,
+    energy: 451,
+    protein: 36.7,
+    lipid: 25.7,
+    fattyAcids: 3.73,
+    carbohydrates: 28.6,
+    dietaryFiber: 16.9,
+    vitaminA: 1,
+    vitaminE: 2.1,
+    vitaminK: 33,
+    vitaminB1: 0.12,
+    vitaminB2: 0.28,
+    niacin: 6.9,
+    vitaminB6: 0.53,
+    folicAcid: 220,
+    pantothenicAcid: 1.76,
+    biotin: 24.2,
+    vitaminC: 0,
+    Na: 1,
+    K: 2000,
+    Ca: 190,
+    Mg: 260,
+    P: 590,
+    Fe: 8.0,
+    Zn: 4.1,
+    Cu: 1.04,
+    Mn: 2.48,
+    Se: 1,
+    Cr: 2,
+    Mo: 460,
+    saltEquivalent: 0.0,
   },
 ];
