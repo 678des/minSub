@@ -6,7 +6,6 @@ import { ingredients } from "@/data/ingredients";
 //2:入力から受けとって、usestateで保存
 //3:そのusestateの中身をすべて計算した結果を、さらに表示する
 import { useEffect, useState } from "react";
-
 import { myCalculate } from "@/mylib/calculation";
 
 export default function Overall() {
@@ -77,7 +76,7 @@ export default function Overall() {
       <div className="border-b-1 border-gray-300" />
       <div className={priceSpaceStyle}>
         <h2>合計金額</h2>
-        <p className={priceStyle}>{newprice}</p>
+        <p className={priceStyle}>{Math.ceil(newprice)}</p>
       </div>
 
       <div className="border-b-1 border-gray-300" />
@@ -109,7 +108,7 @@ export default function Overall() {
                 })()
               }
             >
-              {item.intake}
+              {Math.floor(item.intake)}
             </p>
             <p>
               {item.min} ~ {item.max}
