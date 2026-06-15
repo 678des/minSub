@@ -6,7 +6,6 @@ import { ingredients } from "@/data/ingredients";
 //2:入力から受けとって、usestateで保存
 //3:そのusestateの中身をすべて計算した結果を、さらに表示する
 import { useEffect, useState } from "react";
-
 import { myCalculate } from "@/mylib/calculation";
 
 export default function Overall() {
@@ -77,7 +76,7 @@ export default function Overall() {
       <div className="border-b-1 border-gray-300" />
       <div className={priceSpaceStyle}>
         <h2>合計金額</h2>
-        <p className={priceStyle}>{newprice}</p>
+        <p className={priceStyle}>{Math.ceil(newprice)}</p>
       </div>
 
       <div className="border-b-1 border-gray-300" />
@@ -89,21 +88,19 @@ export default function Overall() {
             className="flex justify-between border-b border-gray-100 pb-1"
           >
             <p className="text-gray-600 text-sm">{item.name}</p>
+
             <p
               className={
                 "" +
                 (() => {
                   const unit = item.unit;
-                  let rate = unit == "mg" ? 10 ** 3 : 1;
-                  rate = unit == "μg" ? 10 ** 6 : rate;
                   const max = item.max;
                   const min = item.min;
                   const intake = item.intake;
-                  const val = intake * rate || 0;
 
-                  if (val < min) {
+                  if (intake < min) {
                     return "bg-blue-200";
-                  } else if (val > max) {
+                  } else if (intake > max) {
                     return "bg-red-200";
                   } else {
                     return "";
@@ -111,7 +108,11 @@ export default function Overall() {
                 })()
               }
             >
-              {item.intake}
+              {Math.floor(item.intake)}
+            </p>
+            <p>
+              {item.min} ~ {item.max}
+              {item.unit}
             </p>
           </div>
         ))}
