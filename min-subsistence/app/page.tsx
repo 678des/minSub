@@ -21,98 +21,101 @@ export default function Overall() {
       intake: number;
     }[]
   >([]);
-  const ingrSpaceStyle = "flex gap-50 background-gray-500 p-4  m-4";
   const selectIngrNameStyle = "font-bold text-black-600";
   const initIngrNameStyle = "font-bold text-gray-300";
 
-  const priceSpaceStyle = "flex m-4 p-4 gap-30";
-  const priceStyle = "text-2xl text-red-500";
+  const subtitleSpaceStyle = "w-fit bg-gray-100";
+  const priceStyle = "p-12 text-4xl text-yellow-700 bg-gray-100";
 
   return (
     <div className="flex flex-col flex-wrap">
-      <div className={ingrSpaceStyle}>
-        <h2>使う食材</h2>
-        <div className="flex flex-col gap-2">
-          {ingredients.map((element, index) => (
-            <div
-              key={index}
-              className="flex justify-between max-w-md  py-2 border-b border-gray-200"
-            >
-              {/*TODO　もしgramが入力されてなかったら、透明にするように*/}
-              <div>
-                <label
-                  className={
-                    element.isSelected ? selectIngrNameStyle : initIngrNameStyle
-                  }
-                >
-                  {element.name}
-                </label>
-              </div>
-              <div className="flex gap-2">
-                <input
-                  className="text-right"
-                  type="number"
-                  onChange={(e) => {
-                    let gram = parseFloat(e.target.value) || 0;
-                    gram = gram > 0 ? gram : 0;
-                    element.isSelected = gram > 0;
+      <div className={subtitleSpaceStyle}>
+        <h2>食材</h2>{" "}
+      </div>
 
-                    const id = element.id;
-                    const setData = {
-                      id: id,
-                      gram: gram,
-                    };
-                    const { nutInfo, sumPrice } = myCalculate(setData);
-                    setIntakeNuList(nutInfo);
-                    setnewprice(sumPrice);
-                  }}
-                />
-                <p>g</p>
-              </div>
+      <div className="flex flex-col gap-2 px-12 pb-12 bg-gray-100">
+        {ingredients.map((element, index) => (
+          <div
+            key={index}
+            className="flex justify-between max-w-md  py-2 border-b border-gray-200"
+          >
+            {/*TODO　もしgramが入力されてなかったら、透明にするように*/}
+            <div>
+              <label
+                className={
+                  element.isSelected ? selectIngrNameStyle : initIngrNameStyle
+                }
+              >
+                {element.name}
+              </label>
             </div>
-          ))}
-        </div>
-      </div>
-      <div className="border-b-1 border-gray-300" />
-      <div className={priceSpaceStyle}>
-        <h2>合計金額</h2>
-        <p className={priceStyle}>{Math.ceil(newprice)}</p>
+            <div className="flex gap-2">
+              <input
+                className="text-right"
+                type="number"
+                onChange={(e) => {
+                  let gram = parseFloat(e.target.value) || 0;
+                  gram = gram > 0 ? gram : 0;
+                  element.isSelected = gram > 0;
+
+                  const id = element.id;
+                  const setData = {
+                    id: id,
+                    gram: gram,
+                  };
+                  const { nutInfo, sumPrice } = myCalculate(setData);
+                  setIntakeNuList(nutInfo);
+                  setnewprice(sumPrice);
+                }}
+              />
+              <p>g</p>
+            </div>
+          </div>
+        ))}
       </div>
 
-      <div className="border-b-1 border-gray-300" />
+      <div className="border-b-1 border-gray-500 py-4" />
+      <div className={subtitleSpaceStyle}>
+        <h2>金額</h2>
+      </div>
+      <p className={priceStyle}>{Math.ceil(newprice)}円</p>
 
-      <div className="grid grid-cols-2 gap-x-20 max-w-2xl mx-auto">
-        {Object.values(intakeNuList).map((item, index) => (
+      <div className="border-b-1 border-gray-500 py-4" />
+      <div className={subtitleSpaceStyle}>
+        <h2>栄養</h2>
+      </div>
+
+      <div className="grid grid-cols-2 gap-x-20 mr-auto px-12">
+        {Object.values(intakeNuList).map((nut, index) => (
           <div
             key={index}
             className="flex justify-between border-b border-gray-100 pb-1"
           >
-            <p className="text-gray-600 text-sm">{item.name}</p>
+            <p className="w-30 text-gray-400 text-sm font-bold bg-gray-100">
+              {nut.name}
+            </p>
 
             <p
-              className={
-                "" +
-                (() => {
-                  const unit = item.unit;
-                  const max = item.max;
-                  const min = item.min;
-                  const intake = item.intake;
+              className={(() => {
+                const unit = nut.unit;
+                const max = nut.max;
+                const min = nut.min;
+                const intake = nut.intake;
 
-                  if (intake < min) {
-                    return "bg-blue-200";
-                  } else if (intake > max) {
-                    return "bg-red-200";
-                  } else {
-                    return "";
-                  }
-                })()
-              }
+                if (intake < min) {
+                  return "text-blue-400 px-2 w-20 bg-gray-50 text-right";
+                } else if (intake > max) {
+                  return "text-red-400 px-2 w-20 bg-gray-50 text-right";
+                } else {
+                  return "text-gray-400 px-2 w-20 bg-gray-50 text-right";
+                }
+              })()}
             >
-              {Math.floor(item.intake)}
+              {Math.floor(nut.intake)}
             </p>
-            <p>
-              {item.min} ~ {item.max}
-              {item.unit}
+            <p className="w-40 text-gray-400 bg-gray-50 text-right">
+              {nut.min} ~ {nut.max}
+              {nut.unit}
             </p>
           </div>
         ))}
